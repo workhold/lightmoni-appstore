@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "apps": [
+    {
+      "id": "anythingllm",
+      "releases": [
+        {
+          "version": "1.19.0",
+          "images": {
+            "anythingllm": "mintplexlabs/anythingllm:1.19.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clickhouse",
+      "releases": [
+        {
+          "version": "26.8.36.3",
+          "images": {
+            "clickhouse": "clickhouse/clickhouse-server:26.8.36.3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbx",
+      "releases": [
+        {
+          "version": "0.6.62",
+          "images": {
+            "dbx": "t8y2/dbx:0.6.62"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dify",
+      "releases": [
+        {
+          "version": "1.14.2",
+          "images": {
+            "init": "busybox:1.37.0",
+            "postgres": "postgres:18.6-bookworm",
+            "redis": "redis:7.4-alpine",
+            "qdrant": "qdrant/qdrant:v1.20.0",
+            "api": "langgenius/dify-api:1.14.2",
+            "worker": "langgenius/dify-api:1.14.2",
+            "worker_beat": "langgenius/dify-api:1.14.2",
+            "web": "langgenius/dify-web:1.14.2",
+            "plugin_daemon": "langgenius/dify-plugin-daemon:0.6.1-local",
+            "sandbox": "langgenius/dify-sandbox:0.2.15",
+            "ssrf_proxy": "ubuntu/squid@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029",
+            "nginx": "nginx:1.30.6-alpine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elasticsearch",
+      "releases": [
+        {
+          "version": "9.2.6",
+          "images": {
+            "elasticsearch": "docker.elastic.co/elasticsearch/elasticsearch:9.2.6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emqx",
+      "releases": [
+        {
+          "version": "6.3.2",
+          "images": {
+            "emqx": "emqx/emqx:6.3.2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fastgpt",
+      "releases": [
+        {
+          "version": "v4.17.2",
+          "images": {
+            "mongodb": "mongo:8.0.34",
+            "init": "mongo:8.0.34",
+            "redis": "redis:7.4-alpine",
+            "vector": "pgvector/pgvector:0.8.0-pg15",
+            "proxy_postgres": "postgres:18.6-bookworm",
+            "aiproxy": "ghcr.io/labring/aiproxy:v0.7.3",
+            "plugin": "ghcr.io/labring/fastgpt-plugin:v1.1.4",
+            "code_sandbox": "ghcr.io/labring/fastgpt-code-sandbox:v4.17.0",
+            "app": "ghcr.io/labring/fastgpt:v4.17.2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "firecrawl",
+      "releases": [
+        {
+          "version": "2.10.19",
+          "images": {
+            "api": "ghcr.io/firecrawl/firecrawl:2.10.19",
+            "playwright": "ghcr.io/firecrawl/playwright-service@sha256:637fb8c8399634b02c2179da72566ce11644435e5d93e895bdbde4b1f9b0882a",
+            "redis": "redis:7.4-alpine",
+            "rabbitmq": "rabbitmq:4.2.1-alpine",
+            "nuq-postgres": "ghcr.io/firecrawl/nuq-postgres@sha256:d719b36160eac2fcbe16dc7e7360ddb9c82c40ea5da183d07bf4a755c6a0b2ae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gitea",
+      "releases": [
+        {
+          "version": "28.2.0",
+          "images": {
+            "gitea": "gitea/gitea:28.2.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gitlab",
+      "releases": [
+        {
+          "version": "19.4.5-ce.0",
+          "images": {
+            "gitlab": "gitlab/gitlab-ce:19.4.5-ce.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "harbor",
+      "releases": [
+        {
+          "version": "v2.14.6",
+          "images": {
+            "prepare": "goharbor/prepare:v2.14.6",
+            "postgresql": "goharbor/harbor-db:v2.14.6",
+            "redis": "goharbor/redis-photon:v2.14.6",
+            "registry": "goharbor/registry-photon:v2.14.6",
+            "registryctl": "goharbor/harbor-registryctl:v2.14.6",
+            "core": "goharbor/harbor-core:v2.14.6",
+            "jobservice": "goharbor/harbor-jobservice:v2.14.6",
+            "portal": "goharbor/harbor-portal:v2.14.6",
+            "proxy": "goharbor/nginx-photon:v2.14.6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "influxdb",
+      "releases": [
+        {
+          "version": "2.9.1",
+          "images": {
+            "influxdb": "influxdb:2.9.1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jenkins",
+      "releases": [
+        {
+          "version": "2.580.2-jdk21",
+          "images": {
+            "jenkins": "jenkins/jenkins:2.580.2-jdk21"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kafka",
+      "releases": [
+        {
+          "version": "4.4.0",
+          "images": {
+            "kafka": "apache/kafka:4.4.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mariadb",
+      "releases": [
+        {
+          "version": "11.8.9",
+          "images": {
+            "mariadb": "mariadb:11.8.9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "maxkb",
+      "releases": [
+        {
+          "version": "v2.10.8-lts",
+          "images": {
+            "maxkb": "1panel/maxkb:v2.10.8-lts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "meilisearch",
+      "releases": [
+        {
+          "version": "v1.56.1",
+          "images": {
+            "meilisearch": "getmeili/meilisearch:v1.56.1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "memcached",
+      "releases": [
+        {
+          "version": "1.6.45-alpine",
+          "images": {
+            "memcached": "memcached:1.6.45-alpine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "releases": [
+        {
+          "version": "8.0.34",
+          "images": {
+            "mongodb": "mongo:8.0.34"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "releases": [
+        {
+          "version": "8.4",
+          "images": {
+            "mysql": "mysql:8.4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nacos",
+      "releases": [
+        {
+          "version": "v2.5.5",
+          "images": {
+            "nacos": "nacos/nacos-server:v2.5.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nexus",
+      "releases": [
+        {
+          "version": "3.96.5",
+          "images": {
+            "nexus": "sonatype/nexus3:3.96.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ollama",
+      "releases": [
+        {
+          "version": "0.40.13",
+          "images": {
+            "ollama": "ollama/ollama:0.40.13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openresty",
+      "releases": [
+        {
+          "version": "1.27.1.2-0-alpine",
+          "images": {
+            "app": "openresty/openresty:1.27.1.2-0-alpine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openwebui",
+      "releases": [
+        {
+          "version": "v0.12.5",
+          "images": {
+            "openwebui": "ghcr.io/open-webui/open-webui:v0.12.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "releases": [
+        {
+          "version": "18.6-bookworm",
+          "images": {
+            "postgres": "postgres:18.6-bookworm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qdrant",
+      "releases": [
+        {
+          "version": "v1.20.0",
+          "images": {
+            "qdrant": "qdrant/qdrant:v1.20.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbitmq",
+      "releases": [
+        {
+          "version": "4.3.7-management-alpine",
+          "images": {
+            "rabbitmq": "rabbitmq:4.3.7-management-alpine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "releases": [
+        {
+          "version": "7.4-alpine",
+          "images": {
+            "app": "redis:7.4-alpine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "releases": [
+        {
+          "version": "3.0.0",
+          "images": {
+            "registry": "registry:3.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rocketmq",
+      "releases": [
+        {
+          "version": "5.5.0",
+          "images": {
+            "init": "busybox:1.37.0",
+            "namesrv": "apache/rocketmq:5.5.0",
+            "broker": "apache/rocketmq:5.5.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rustfs",
+      "releases": [
+        {
+          "version": "1.0.4",
+          "images": {
+            "rustfs": "rustfs/rustfs:1.0.4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "searxng",
+      "releases": [
+        {
+          "version": "2026.11.2-cccbc9e15",
+          "images": {
+            "searxng": "searxng/searxng:2026.11.2-cccbc9e15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonarqube",
+      "releases": [
+        {
+          "version": "26.10.0.133078-community",
+          "images": {
+            "postgres": "postgres:18.6-bookworm",
+            "sonarqube": "sonarqube:26.10.0.133078-community"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uptime-kuma",
+      "recipe": {
+        "name": "Uptime Kuma",
+        "description": "监控站点、接口和服务可用性，支持通知和状态页。",
+        "description_en": "Monitor websites, APIs and services with notifications and status pages.",
+        "homepage": "https://github.com/louislam/uptime-kuma",
+        "category": "tools",
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "resources": {
+          "cpu": 0.5,
+          "memory_mb": 512
+        },
+        "services": {
+          "app": {
+            "volumes": [
+              {
+                "name": "kuma-data",
+                "target": "/app/data"
+              }
+            ]
+          }
+        },
+        "ports": [
+          {
+            "name": "http",
+            "service": "app",
+            "container_port": 3001,
+            "protocol": "tcp",
+            "app_protocol": "http"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "2.5.12",
+          "images": {
+            "app": "docker.io/louislam/uptime-kuma@sha256:8e4b6bef96417ec98a35dc103c99cc64fc229a01e584e56d95d9004d2003c02a"
+          }
+        },
+        {
+          "version": "2.5.13",
+          "images": {
+            "app": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e"
+          },
+          "upgrade_from": [
+            "2.5.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vllm",
+      "releases": [
+        {
+          "version": "v0.32.0",
+          "images": {
+            "vllm": "vllm/vllm-openai:v0.32.0"
+          }
+        }
+      ]
+    }
+  ]
+}

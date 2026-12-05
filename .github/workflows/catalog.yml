@@ -1,0 +1,64 @@
+name: Catalog
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - name: Validate catalog and published history
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "${BASE_SHA}:catalog.json" 2>/dev/null; then
+            git show "${BASE_SHA}:catalog.json" > "$RUNNER_TEMP/previous-catalog.json"
+            npm run validate -- catalog.json "$RUNNER_TEMP/previous-catalog.json"
+          else
+            npm run validate
+          fi
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - name: Sign the verified catalog
+        env:
+          APPSTORE_SIGNING_KEY: ${{ secrets.APPSTORE_SIGNING_KEY }}
+        run: npm run pack
+      - name: Publish the signed catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(node -p "require('./catalog.json').revision")
+          tag="catalog-$revision"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release download "$tag" --pattern catalog.bundle.json --dir "$RUNNER_TEMP"
+            cmp catalog.bundle.json "$RUNNER_TEMP/catalog.bundle.json"
+          else
+            gh release create "$tag" catalog.bundle.json --target "$GITHUB_SHA" --title "Catalog $revision" --notes "Signed LightMoni application catalog $revision." --latest
+          fi
